@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Image Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Image Generator</h1>
+
+    <p>Create AI Images using Python + Flask</p>
+
+    <form action="/generate" method="POST">
+
+        <input
+            type="text"
+            name="prompt"
+            placeholder="Enter your image prompt..."
+            required>
+
+        <button type="submit">
+
+            Generate Image
+
+        </button>
+
+    </form>
+
+    {% if image %}
+
+    <div class="image-box">
+
+        <img src="{{ image }}" alt="Generated Image" loading="lazy">
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
